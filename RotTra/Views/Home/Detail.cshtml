@@ -1,0 +1,28 @@
+@model RotTra.Models.Storefront
+@{ var drink = Model.Drinks[0]; ViewBag.Title = drink.Name; }
+<section class="wrap detail-page" data-enter>
+<div class="detail-visual menu-photo" data-photo="@drink.Image"><img src="@Url.Content("~/Content/" + drink.Image)" alt="@drink.Alt" width="740" height="650" /></div>
+<div class="detail-panel">
+<a class="back-link" href="@Url.Action("Menu")">← Về thực đơn</a>
+<h1>@drink.Name</h1><p class="detail-price">@drink.Price.ToString("N0") đ</p>
+<p class="detail-desc">@drink.Description</p>
+<form id="drink-form" data-id="@drink.Id" data-name="@drink.Name" data-price="@drink.Price">
+<fieldset class="topping-options"><legend>Topping</legend>
+@foreach (var topping in Model.Toppings) {
+<label><input name="topping" type="checkbox" value="@topping.Code" data-name="@topping.Name" data-price="@topping.Price" />@topping.Name <span>+@topping.Price.ToString("N0") đ</span></label>
+}
+</fieldset>
+<div class="quantity">
+    <label for="drink-qty">Số ly</label>
+    <div class="quantity-stepper">
+        <button type="button" data-qty-step="-1" aria-label="Giảm số ly" disabled>−</button>
+        <input id="drink-qty" name="quantity" type="number" min="1" max="20" value="1" required />
+        <button type="button" data-qty-step="1" aria-label="Tăng số ly">+</button>
+    </div>
+</div>
+<p class="detail-sum">Tổng tiền <strong id="drink-total" aria-live="polite"></strong></p>
+<div class="dialog-actions"><button class="outline" id="detail-cart" type="button" aria-haspopup="dialog" aria-controls="cart">Xem giỏ hàng</button><button class="primary" type="submit">Thêm vào giỏ</button></div>
+<p id="detail-status" role="status"></p>
+</form>
+</div>
+</section>

@@ -1,0 +1,46 @@
+@model IEnumerable<RotTra.Models.Drink>
+@{
+    ViewBag.Title = "Thực đơn";
+    ViewBag.MenuCurrent = "page";
+    var selected = ViewBag.Group as string ?? "";
+    var search = ViewBag.Search as string;
+    var groups = new Dictionary<string, string> {
+        { "", "Tất cả" }, { "milk", "Trà sữa" },
+        { "matcha", "Matcha" }, { "fruit", "Trà trái cây" }
+    };
+    if (!groups.ContainsKey(selected)) { selected = ""; }
+}
+<section class="drinks-menu" aria-labelledby="menu-title">
+    <div class="menu-banner">
+        <div class="wrap">
+            <div class="menu-ripples" aria-hidden="true"></div>
+            <h1 id="menu-title">Thực đơn</h1>
+            <p>Trà sữa, matcha và trà trái cây</p>
+        </div>
+    </div>
+    <div class="wrap menu-catalog">
+        <div class="menu-controls">
+            <nav class="menu-groups" aria-label="Lọc theo nhóm trà">
+                @foreach (var group in groups) {
+                    <a href="@Url.Action("Menu", new { q = search, group = group.Key })"
+                       aria-current="@(selected == group.Key ? "page" : null)">@group.Value</a>
+                }
+            </nav>
+            <form class="menu-search" role="search" method="get" action="@Url.Action("Menu")">
+                <label class="sr-only" for="q">Tìm theo tên món</label>
+                <input id="q" name="q" value="@search" type="search" maxlength="100" placeholder="Tìm theo tên món" />
+                <input type="hidden" name="group" value="@selected" />
+                <button type="submit">Tìm</button>
+            </form>
+        </div>
+        @if (!Model.Any()) {
+            <div class="menu-empty">
+                <h2>Chưa tìm thấy món</h2>
+                <a href="@Url.Action("Menu")">Xem tất cả món</a>
+            </div>
+        } else {
+            <h2 class="sr-only">Danh sách món</h2>
+            @Html.Partial("_Products", Model)
+        }
+    </div>
+</section>

@@ -1,0 +1,11 @@
+@{ ViewBag.Title = "Xác nhận đơn"; }
+<section class="wrap narrow">
+<h1>Xác nhận đơn</h1><p>Kiểm tra món, topping và số lượng trước khi đặt đơn mô phỏng.</p>
+<div id="confirm-lines"></div>
+<p class="detail-sum">Tổng tiền <strong id="confirm-total">0 đ</strong></p>
+<form id="confirm-form" method="post" action="@Url.Action("Checkout")" data-invoice="@Url.Action("Invoice")" data-login="@Url.Action("Login","Account",new {returnUrl=Url.Action("Confirm","Orders")})">
+@Html.AntiForgeryToken()
+<div class="dialog-actions"><button class="outline" id="confirm-cart" type="button">Chỉnh giỏ hàng</button><button class="primary" type="submit">Xác nhận đặt đơn</button></div>
+</form>
+<p id="confirm-status" role="status"></p>
+</section>

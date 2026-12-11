@@ -1,0 +1,14 @@
+@model RotTra.Controllers.LoginForm
+@{ ViewBag.Title = "Tài khoản"; }
+<section class="wrap narrow">
+<h1>Đăng nhập</h1>
+<p>Tạo tài khoản hoặc đăng nhập để đặt đơn và xem lại hóa đơn.</p>
+@using (Html.BeginForm("Login","Account",FormMethod.Post,new {@class="login-form"})) {
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m=>m.ReturnUrl)
+    @Html.ValidationSummary()
+    <label>Email @Html.TextBoxFor(m=>m.Email,new {type="email",required="required",autocomplete="email",maxlength="160"})</label>
+    <label>Mật khẩu @Html.PasswordFor(m=>m.Password,new {required="required",minlength="8",maxlength="128"})</label>
+    <div class="login-actions"><button class="primary" name="mode" value="login">Đăng nhập</button><button class="outline" name="mode" value="register">Tạo tài khoản</button></div>
+}
+</section>

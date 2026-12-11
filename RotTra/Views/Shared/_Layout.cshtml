@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi" data-type="place">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="page-type" content="place" /><meta name="page-kind" content="place" /><meta name="site-kind" content="other" />
+<title>@ViewBag.Title · Rót Trà</title>
+<link rel="icon" href="@Url.Content("~/Content/brand.png")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=4")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/menu.css?v=5")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/rot-tra.css?v=4")" />
+<script defer src="@Url.Content("~/Scripts/shop.js?v=3")"></script>
+</head>
+<body>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="@Url.Action("Index","Home")" aria-label="Rót Trà, trang chủ"><img src="@Url.Content("~/Content/brand.png")" width="52" height="52" alt="" /></a>
+<nav aria-label="Điều hướng chính">
+<a href="@Url.Action("Index","Home")" aria-current="@(ViewBag.HomeCurrent as string)">Trang chủ</a>
+<a href="@Url.Action("Menu","Home")" aria-current="@(ViewBag.MenuCurrent as string)">Thực đơn</a>
+<a href="@Url.Action("About","Home")" aria-current="@(ViewBag.AboutCurrent as string)">Về chúng tôi</a>
+</nav>
+<div class="nav-tools">
+@if (Request.IsAuthenticated) {
+    <a class="text-button" href="@Url.Action("History","Orders")">Đơn của tôi</a>
+    using (Html.BeginForm("Logout","Account",FormMethod.Post,new {@class="logout-form"})) {
+        @Html.AntiForgeryToken()
+        <button class="text-button" type="submit">Đăng xuất</button>
+    }
+} else {
+    <a class="text-button" href="@Url.Action("Login","Account",new {returnUrl=Request.RawUrl})">Đăng nhập</a>
+}
+<button id="cart-open" class="cart-button" type="button" aria-haspopup="dialog" aria-controls="cart">Giỏ hàng <span id="cart-count">0</span></button>
+</div></div></header>
+<main>@RenderBody()</main>
+<footer class="wrap footer">
+<a class="brand" href="@Url.Action("Index","Home")" aria-label="Rót Trà, trang chủ"><img src="@Url.Content("~/Content/brand.png")" width="44" height="44" alt="" /></a>
+</footer>
+<dialog id="cart" class="drawer" aria-labelledby="cart-title">
+<div class="dialog-head"><h2 id="cart-title" tabindex="-1" autofocus>Giỏ hàng</h2><form method="dialog"><button class="close" aria-label="Đóng giỏ hàng">×</button></form></div>
+<div id="cart-items"></div>
+<div id="cart-empty" class="cart-empty" hidden>
+<p>Giỏ hàng đang trống.</p>
+<a class="outline" href="@Url.Action("Menu","Home")">Xem thực đơn</a>
+</div>
+<div class="cart-footer" id="cart-footer" hidden><p><span>Tổng tiền</span><strong id="cart-total">0 đ</strong></p><a class="primary" id="checkout-link" href="@Url.Action("Confirm","Orders")">Thanh toán</a></div>
+</dialog>
+<div id="status" class="sr-only" role="status"></div>
+</body>
+</html>
+

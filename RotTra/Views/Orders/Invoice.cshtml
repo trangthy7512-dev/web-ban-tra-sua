@@ -1,0 +1,15 @@
+@model RotTra.Models.Order
+@using System.Web.Script.Serialization
+@{ ViewBag.Title = "Hóa đơn"; var json = new JavaScriptSerializer(); }
+<section class="wrap narrow">
+<h1>Hóa đơn #@Model.Id</h1>
+<p>@Model.CreatedUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm") · Đơn thanh toán mô phỏng</p>
+@foreach(var line in Model.Lines.OrderBy(l=>l.Id)) {
+    var extras = json.Deserialize<RotTra.Controllers.InvoiceTopping[]>(line.ToppingsJson);
+    <article class="line"><div><strong>@line.Name</strong><p>@line.UnitPrice.ToString("N0") đ / ly · @line.Quantity ly</p>
+    @if (extras.Length > 0) { <p>@string.Join(", ",extras.Select(e=>e.name))</p> }
+    </div><strong>@((line.UnitPrice * line.Quantity).ToString("N0")) đ</strong></article>
+}
+<p class="detail-sum">Tổng thanh toán <strong>@Model.Total.ToString("N0") đ</strong></p>
+<div class="dialog-actions"><a class="outline" href="@Url.Action("History")">Đơn hàng của tôi</a><a class="primary" href="@Url.Action("Menu","Home")">Xem thực đơn</a></div>
+</section>

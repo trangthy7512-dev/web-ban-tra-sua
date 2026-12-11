@@ -1,0 +1,20 @@
+@model IEnumerable<RotTra.Models.Drink>
+<ul class="menu-grid">
+    @foreach (var item in Model) {
+        <li>
+            <a class="menu-card" href="@Url.Action("Detail", "Home", new { id = item.Id })"
+               aria-labelledby="drink-name-@item.Id">
+                <div class="menu-photo" data-photo="@item.Image">
+                    <img src="@Url.Content("~/Content/" + item.Image)" alt="@item.Alt" width="740" height="510" loading="lazy" />
+                </div>
+                <div class="menu-card-copy">
+                    <h3 id="drink-name-@item.Id">@item.Name</h3>
+                    <div class="menu-card-bottom">
+                        <strong>@item.Price.ToString("N0") đ</strong>
+                        <span class="menu-card-action">Chọn món <span class="action-arrow" aria-hidden="true"></span></span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    }
+</ul>

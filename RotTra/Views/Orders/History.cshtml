@@ -1,0 +1,12 @@
+@model IEnumerable<RotTra.Models.Order>
+@{ ViewBag.Title = "Đơn hàng của tôi"; }
+<section class="wrap narrow">
+<h1>Đơn hàng của tôi</h1>
+@if(!Model.Any()) { <p>Bạn chưa có đơn nào. <a href="@Url.Action("Menu","Home")">Xem thực đơn</a></p> }
+else {
+<p>Tổng thanh toán mô phỏng <strong>@(((long)ViewBag.Total).ToString("N0")) đ</strong></p>
+foreach(var order in Model) {
+<article class="line"><div><strong>Đơn #@order.Id</strong><p>@order.CreatedUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm") · @order.Total.ToString("N0") đ</p></div><a href="@Url.Action("Invoice",new {id=order.Id})">Mở hóa đơn</a></article>
+}
+}
+</section>

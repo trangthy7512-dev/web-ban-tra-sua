@@ -1,0 +1,49 @@
+@model IEnumerable<RotTra.Models.Drink>
+@{ ViewBag.Title = "Trang chủ"; ViewBag.HomeCurrent = "page"; }
+<section class="cover">
+    <div class="wrap cover-grid">
+        <div class="cover-copy" data-enter>
+            <h1>Đậm vị trà.<br /><em>Nhẹ vị sữa.</em></h1>
+            <p>Chọn hồng trà, ô long hoặc matcha. Thêm topping theo cách bạn thích.</p>
+            <a class="primary" href="@Url.Action("Menu")">Đặt món</a>
+        </div>
+        <div class="cover-photo">
+            <img src="@Url.Content("~/Content/cover.jpg")" alt="Trà sữa đang được rót vào ly trân châu" fetchpriority="high" width="960" height="1440" />
+        </div>
+    </div>
+</section>
+<section class="wrap home-featured" aria-labelledby="featured-title">
+    <div class="section-heading">
+        <h2 id="featured-title">Món nổi bật</h2>
+        <a class="outline" href="@Url.Action("Menu")">Xem toàn bộ thực đơn</a>
+    </div>
+    @Html.Partial("_Products", Model)
+</section>
+<section class="tea-groups" aria-labelledby="groups-title">
+    <div class="wrap tea-groups-inner">
+        <h2 id="groups-title">Hôm nay uống gì?</h2>
+        <nav aria-label="Nhóm đồ uống">
+            <a href="@Url.Action("Menu", new { group = "milk" })"><strong>Trà sữa</strong><span>Hồng trà, ô long và vị sữa</span></a>
+            <a href="@Url.Action("Menu", new { group = "matcha" })"><strong>Matcha</strong><span>Vị trà xanh, hậu đắng nhẹ</span></a>
+            <a href="@Url.Action("Menu", new { group = "fruit" })"><strong>Trà trái cây</strong><span>Vị chua thanh của chanh</span></a>
+        </nav>
+    </div>
+</section>
+<section class="story">
+    <div class="wrap story-layout">
+        <img src="@Url.Content("~/Content/matcha-nguyen-lieu.jpg")" alt="Bột matcha và chổi tre pha trà" loading="lazy" width="1000" height="1500" />
+        <div>
+            <h2>Về Rót Trà</h2>
+            <p>Rót Trà gom ba cách uống quen thuộc vào một thực đơn. Hồng trà và ô long đi với sữa, matcha có hậu đắng nhẹ, còn trà trái cây giữ vị chua thanh. Bạn có thể thêm trân châu, thạch hoặc kem sữa khi chọn món.</p>
+            <a class="story-link" href="@Url.Action("About")">Về chúng tôi</a>
+        </div>
+    </div>
+</section>
+<section class="wrap home-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Hỏi nhanh</h2>
+    <div>
+        <details><summary>Chọn topping ở đâu?</summary><p>Mở một món trong Thực đơn để xem topping và giá thêm. Tổng tiền cập nhật theo topping và số ly bạn chọn.</p></details>
+        <details><summary>Đặt món như thế nào?</summary><p>Thêm món vào giỏ, chỉnh số ly nếu cần rồi bấm Thanh toán. Đăng nhập để xác nhận đơn mô phỏng và xem hóa đơn.</p></details>
+        <details><summary>Xem lại hóa đơn ở đâu?</summary><p>Đăng nhập bằng tài khoản đã đặt, vào <a href="@Url.Action("History", "Orders")">Đơn của tôi</a> và chọn Mở hóa đơn.</p></details>
+    </div>
+</section>

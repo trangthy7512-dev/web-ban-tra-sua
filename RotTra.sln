@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RotTra", "RotTra\RotTra.csproj", "{624DBAA1-1768-443D-8376-458AF3E26056}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cài đặt", "Cài đặt", "{BD320C49-1D60-4DC0-A918-AEDFF941B008}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+		Database\2311558779.sql = Database\2311558779.sql
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{624DBAA1-1768-443D-8376-458AF3E26056}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{624DBAA1-1768-443D-8376-458AF3E26056}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{624DBAA1-1768-443D-8376-458AF3E26056}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{624DBAA1-1768-443D-8376-458AF3E26056}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
