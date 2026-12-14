@@ -6,7 +6,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RotTra", "RotTra\RotTra.csp
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cài đặt", "Cài đặt", "{BD320C49-1D60-4DC0-A918-AEDFF941B008}"
 	ProjectSection(SolutionItems) = preProject
-		README.md = README.md
 		Database\2311558779.sql = Database\2311558779.sql
 	EndProjectSection
 EndProject
